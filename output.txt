@@ -1,0 +1,24 @@
+Bernstein leaves 116 depth 47
+strict Hessian bounds True True
+C4(log 4) 1.426042447598686 1.426042447598687
+altered inputs rejected 9
+four-screen determinant verified by exact matrix expansion
+joint Hessian determinant below -0.350 inside the operator norm bound
+n,L,t 2 0.3 1.124731383 slope and reversal checks passed
+n,L,t 2 1.386294 1.2701362276 slope and reversal checks passed
+n,L,t 2 3.0 1.2865270585 slope and reversal checks passed
+n,L,t 3 0.3 1.1300882708 slope and reversal checks passed
+n,L,t 3 1.386294 1.3867494647 slope and reversal checks passed
+n,L,t 3 3.0 1.4999848872 slope and reversal checks passed
+n,L,t 4 0.3 1.1311299541 slope and reversal checks passed
+n,L,t 4 1.386294 1.4260424476 slope and reversal checks passed
+n,L,t 4 3.0 1.6249879079 slope and reversal checks passed
+n,L,t 5 0.3 1.1314983128 slope and reversal checks passed
+n,L,t 5 1.386294 1.4422815263 slope and reversal checks passed
+n,L,t 5 3.0 1.693714179 slope and reversal checks passed
+n,L,t 8 0.3 1.1318188595 slope and reversal checks passed
+n,L,t 8 1.386294 1.45761548 slope and reversal checks passed
+n,L,t 8 3.0 1.7726184994 slope and reversal checks passed
+n,L,t 12 0.3 1.1319116137 slope and reversal checks passed
+n,L,t 12 1.386294 1.4622806318 slope and reversal checks passed
+n,L,t 12 3.0 1.8000713164 slope and reversal checks passed

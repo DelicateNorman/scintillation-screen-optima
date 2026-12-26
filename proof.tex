@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Where should the scattering screens lie?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}RADIO ASTRONOMY \quad / \quad SCINTILLATION}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad AN OPTIMIZATION FOR GAUSSIAN SCATTERING}\par
+{\Huge\bfseries\color{ink} Where should the scattering screens lie?\par}
+{\large Xinglang Zhang and Zhiqing Cui}\par
+
+\subt{A bandwidth and a mean delay}
+In a square-law model of interstellar scattering, the normalized product $C_1=2\pi \Delta\nu_d\,\tau_d$ compares the scintillation bandwidth with the reciprocal mean pulse delay [1,2]. A single thin screen gives one. The number and placement of additional screens matter. In a finite region along the line of sight, which configuration makes this product as large as possible?
+
+Let $N\ge2$, $0<L<\infty$. Use positions and positive weights
+\[
+ 0\le x_1<\cdots<x_n\le L,\qquad
+ p_1+\cdots+p_n=1,\qquad n\le N .
+\]
+The coordinate is half the log odds of fractional distance, translated by a common constant. The weights are the fractions of mean delay. Set
+\[
+ T_{ij}=\sqrt{p_i p_j}\,\exp(-|x_i-x_j|),\qquad
+ \boxed{\quad \det(I+t^2 T^2)=2 .\quad}
+\]
+Let $t$ denote the unique positive root. In Section 1 we derive the identification $t=C_1$. Write $B_N(L)$ for its maximum over these configurations, with zero weights discarded and coincident sites merged.
+
+\subt{Open question}
+Is the maximizing probability measure $\sum_i p_i\delta_{x_i}$ unique for every $N,L$? The question concerns only optimizers. Generic values of $C_1$ do not specify all the scatterers.
+
+\subt{Results submitted for review}
+\begin{itemize}
+\item Every maximizer uses all $N$ sites and both endpoints. It is invariant under reflection about $L/2$.
+\item Uniqueness holds for $N=2,3$ and all $L$. For each fixed $N$ it also holds for sufficiently small and sufficiently large $L$, with no explicit cutoffs claimed.
+\item At $N=4$, $L=\log4$ we certify uniqueness and\\
+$1.426042447598686<B_4(\log4)<1.426042447598687$.
+\item Allowing arbitrary probability measures gives a unique maximizer with full support. The loss from restricting to $N$ sites is of order $N^{-2}$ at fixed $L$.
+\end{itemize}
+
+\page{1 \quad From angular kicks to an exponential kernel}
+Use fractional distance $s\in[0,1]$ from a point source to the observer. At $s_i$ put an independent isotropic two-dimensional Gaussian angular kick $\boldsymbol\alpha_i$ with mean zero and variance $v_i$ per component. Work in the paraxial geometric-delay model, choosing the initial direction to join the two endpoints. Thus the transverse ray slope and excess delay are
+\[
+ \boldsymbol\theta(s)=\sum_i[\mathbf1_{s>s_i}-(1-s_i)]\boldsymbol\alpha_i,\qquad
+ D=\frac{d}{2c}\int_0^1|\boldsymbol\theta(s)|^2\dd s ,
+\]
+where $d$ is distance and $c$ the speed of light. The integrated slope vanishes. The inner product of the two bracket functions is $\min(s_i,s_j)-s_is_j$. In particular, with $x_i=\tfrac12\log(s_i/(1-s_i))$ up to translation,
+\[
+ \frac{\min(s_i,s_j)-s_i s_j}
+ {\sqrt{s_i(1-s_i)s_j(1-s_j)}}=\exp(-|x_i-x_j|).
+\]
+Write $W=\sum_i v_i s_i(1-s_i)$, $\tau_d=\E D=dW/c$ and $p_i=v_i s_i(1-s_i)/W$. Any probability weights on the prescribed interior line-of-sight interval are possible by choosing $v_i$.
+
+\subt{Which width?}
+For eigenvalues $\lambda_i$ of $T$, diagonalizing the two independent quadratic forms gives
+\[
+ D/\tau_d\ \overset{\rm law}=\sum_i \lambda_i Z_i,\qquad
+ Z_i\ \text{independent exponential variables of mean 1}.
+\]
+Use the squared modulus of the delay characteristic function as normalized intensity correlation versus frequency separation. The half-width at half-maximum is the positive frequency separation $\Delta\nu_d$ satisfying
+\[
+ \left|\E\exp(2\pi\mathrm i\Delta\nu_d D)\right|^2
+ =\prod_i (1+C_1^2\lambda_i^2)^{-1}=\tfrac12 .
+\]
+This is the product rule used in [1, Section 3.3]. We use the mean delay, with no exponential fit. The observational motivation includes [3]. A general turbulent power spectrum, anisotropic kicks, frequency-dependent refraction and observational errors are outside this definition.
+
+The absolute location along the line of sight is not identifiable under common translation in $x$ and adjustment of the $v_i$. The interval fixes this freedom for a maximizer because both endpoints are used. The symmetry proved below concerns $x$ and $p$, which need not give symmetric physical distances or angular variances.
+\page{2 \quad The comparison at half maximum}
+Write $K(x,y)=\exp(-|x-y|)$ and $k_x(u)=\sqrt2\exp(u-x)\mathbf1_{u\le x}$ on the real line. Then $\langle k_x,k_y\rangle=K(x,y)$. These unit vectors are linearly independent at distinct sites by their successive support endpoints. Thus $T$ is positive definite with trace one. The nonzero eigenvalues are also those of the operator
+\[
+ S=\sum_i p_i k_{x_i}\otimes k_{x_i}.
+\]
+On a finite span this follows by taking the two Gram products of the matrix with columns $\sqrt{p_i}k_{x_i}$.
+
+Define
+\[
+ F_t(S)=\tfrac12\operatorname{Tr}\log(I+t^2 S^2)
+ =\log|\det(I+\mathrm i t T)|.
+\]
+It increases strictly for $t>0$. Maximizing the root is equivalent to minimizing $F_t$ with $t$ fixed at that maximal root. In fact, at this $t$ every feasible $F_t$ is at least $\tfrac12\log2$. Existence follows by compactness allowing zero weights and repeated sites. The root is continuous, including when eigenvalues tend to zero. Two positive eigenvalues summing to one give a root above one since $(1+a^2)(1+(1-a)^2)<2$ for $0<a<1$. Thus an optimizer has at least two sites, and
+\[
+ t\|T\|_{\rm op}<1 .\tag{1}
+\]
+Otherwise one factor in the product would be at least two and another strictly above one.
+
+\subt{Uniqueness on a prescribed set of sites}
+For $f_t(\lambda)=\tfrac12\log(1+t^2\lambda^2)$,
+\[
+ f_t''(\lambda)=\frac{t^2(1-t^2\lambda^2)}{(1+t^2\lambda^2)^2}.
+\]
+Thus $F_t$ is strictly convex on positive semidefinite operators of norm below $1/t$. To see the quantitative statement, on any interval $[0,\kappa]$ with $\kappa<1/t$ let $0<m\le f_t''\le M$. In an eigenbasis of $S$, the Hessian on a self-adjoint direction $E$ is
+\[
+ \sum_{i,j}f_t'[\lambda_i,\lambda_j]|E_{ij}|^2 .
+\]
+The bracket is a divided difference, with the derivative at coincident arguments. This follows by differentiating powers in the convergent log series. Each bracket belongs to $[m,M]$.
+
+Two optimizing measures on the same prescribed $N$ sites could be averaged without adding sites, contradicting strict convexity unless $S$ agrees. The independence of the feature vectors recovers the weights. The same averaging need not preserve a cardinality cap for different sites.
+
+\page{3 \quad No unused screens or unused margins}
+Fix a maximizing configuration and the corresponding $t$. Across any gap of length $\ell$ split $T$ into two diagonal blocks $T_1,T_2$. The off-diagonal block is $\ee^{-\ell}uv^T$ with entries of the vectors equal to $\sqrt{p_i}$ times the exponential of minus the distance to the gap on the respective side. Schur complementation gives
+\[
+ \det(I+\mathrm i t T)=
+ \prod_{j=1}^2\det(I+\mathrm i t T_j)
+ \left(1+t^2\ee^{-2\ell}a_1a_2\right),
+\]
+where $a_1=u^T(I+\mathrm i t T_1)^{-1}u$ and similarly for $a_2,v$. By (1) both lie in the sector $-\pi/4<\arg a_j<0$, by resolving in an eigenbasis. Thus $\Re(a_1a_2)>0$. Increasing this gap with both subconfigurations rigid strictly decreases $F_t$ to first order. A maximizer must span the interval, so $x_1=0$ and $x_n=L$.
+
+\subt{Mass derivative}
+Put $v(x)_j=\sqrt{p_j}K(x,x_j)$ and introduce a complex diagonal Green function
+\[
+ G(x)=1-\mathrm i t\,v(x)^T(I+\mathrm i t T)^{-1}v(x),\quad
+ V(x)=-\Im G(x)=t\,v(x)^T(I+t^2T^2)^{-1}v(x).
+\]
+Equivalently $G(x)=\langle k_x,(I+\mathrm i t S)^{-1} k_x\rangle$, using the resolvent identity. In particular $\Re G(x)>0$. A unit infinitesimal mass at $x$ gives derivative $tV(x)$ for $F_t$, by the rank-one determinant identity. Therefore $V$ takes a common positive value $b$ at all sites. On an open gap, $v''=v$ and
+\[
+ V''=2V+2t\,v'^T(I+t^2T^2)^{-1}v'>0.
+\]
+Every intervening point has $V<b$. With an unused screen one could move a small amount of mass to any such point, decreasing $F_t$. Thus $n=N$.
+
+\subt{Position derivative}
+At an existing site the partial derivative of $F_t$ with respect to $x_i$ is $tp_i$ times the average of the left and right derivatives of $V$ there. For example, differentiate $\log|\det(I+\mathrm i tT)|$ directly. In differentiating $T$ the $i$th row and column each contribute the derivative of the corresponding kernel vector with the derivative at zero distance taken to be zero, precisely the two-sided average. Both contributions are included by differentiation of the quadratic form in $G$. A detailed check follows in Section 4.
+\page{4 \quad Matching slopes and endpoint data}
+Write $R=(I+\mathrm i t T)^{-1}$ and $W=(I+t^2T^2)^{-1}$. At a site $x_i$, $v=Te_i/\sqrt{p_i}$. With a dot for averaging derivatives at that site, the two row and column contributions give
+\[
+ \partial_{x_i}F_t=-2t\sqrt{p_i}\,\Im(e_i^TR\dot v)
+   =2t^2\sqrt{p_i}\,e_i^T T W\dot v=tp_i\dot V .
+\]
+On a gap $V$ is a combination of $1,\ee^{2x},\ee^{-2x}$. Its equal endpoint values imply that it is symmetric about the gap midpoint. Its endpoint slopes are thus $-2d_i,2d_i$ for some $d_i>0$, by strict convexity. At each interior site $\dot V=0$ by stationarity, so every $d_i$ equals the same $d>0$.
+
+\subt{The endpoint weights match}
+Outside the array, $G-1$ is a single exponential growing towards the array. Thus the exterior slopes of $V$ are $2b$ on the left and $-2b$ on the right, evaluated at the boundary. We obtain
+\[
+ \partial_{x_1}F_t=tp_1(b-d),\qquad
+ \partial_{x_N}F_t=tp_N(d-b).
+\]
+Moving the first screen left increases the first gap. Its strict first-order improvement in Section 3 gives $b>d$. Translation invariance forces the sum of the partial derivatives over all sites to vanish. Only the two displayed terms remain, so $p_1=p_N$.
+
+\subt{The jump condition}
+The derivative of $v$ jumps by $-2\sqrt{p_i}e_i$ at $x_i$. Using $R=I-\mathrm i t RT$ gives
+\[
+ G(x_i)=\frac{(RT)_{ii}}{p_i},\qquad
+ G'(x_i+)-G'(x_i-)=4\mathrm i t\,p_i G(x_i).
+\]
+The first identity follows by substituting $v=Te_i/\sqrt{p_i}$ and $T_{ii}=p_i$. From imaginary parts, writing $u_i=\Re G(x_i)$,
+\[
+ tp_i u_i=
+ \begin{cases}
+ (b+d)/2&i=1,N,\\
+ d&1<i<N.
+ \end{cases}\tag{2}
+\]
+In particular $G(0)=G(L)$, since both the real and imaginary parts agree. Equal endpoint masses alone would not yet prove reflection symmetry.
+\page{5 \quad Reflection is forced}
+To propagate the endpoint data we need one identity on every gap,
+\[
+ 2GG''-(G')^2=4G^2-4 .\tag{3}
+\]
+Here are details including the normalization. Write
+\[
+ B(x,y)=K(x,y)-\mathrm i t\,v(x)^TRv(y).
+\]
+For $y$ away from all sites this is the decaying Green function in $x$ for $-\partial_x^2+1$ with source $2\delta_y$ and extra derivative jumps $2\mathrm i t p_j B(x_j,y)$ at the sites. Indeed $B(x_j,y)=e_j^TRv(y)/\sqrt{p_j}$. A decaying homogeneous solution must vanish by integrating against its conjugate and taking real parts, since the added interactions are imaginary.
+
+Let $l$ and $r$ be nonzero homogeneous solutions decaying at the left and right infinity respectively, with the indicated derivative jumps at the sites. Their Wronskian $W_0=l'r-lr'$ is constant and nonzero by the preceding uniqueness argument. Matching at the source gives
+\[
+ B(x,y)=2l(\min(x,y))r(\max(x,y))/W_0 .
+\]
+In particular $G(x)=2l(x)r(x)/W_0$. On a gap $l''=l$ and $r''=r$. Differentiation proves (3).
+
+\subt{Continuation from one endpoint}
+The reflected configuration is also optimal. It has the same $b,d$ and agrees in $G$ and mass at the left endpoint by Section 4. Its left exterior derivative agrees as well, since $G'(0-)=2(G(0)-1)$. Hence (2) and the jump condition give matching Cauchy data just inside the array.
+
+On the first common gap the two diagonal functions coincide by uniqueness in (3), using $\Re G>0$. If one next site were earlier, its $V$ would already equal $b$ while the other's would be strictly less, impossible. Thus the next sites coincide. At each common interior site (2) fixes the mass from the common $d,u_i$ and the jump propagates the agreement. Induction gives
+\[
+ x_i+x_{N+1-i}=L,\qquad p_i=p_{N+1-i}.
+\]
+For $N=2,3$ this fixes the entire location set. Uniqueness of the weights follows from Section 2. For larger $N$ there can still be free gap lengths even after imposing reflection.
+\page{6 \quad Uniqueness for small width at fixed $N$}
+Use the gap fractions $s_i=(x_{i+1}-x_i)/L$, with $s_{N-1}=1-\sum_{i=1}^{N-2}s_i$. As $L\downarrow0$ the matrix approaches rank one uniformly over weights, so $t\to1$ and $u_i\to1/2$. On the closure of each gap the second derivative formula for $V$ is uniformly bounded, since both $v$ and its one-sided derivative have norm at most one. The common slope parameter is therefore $d=O(L)$ and (2) gives $p_i=O(L)$ for interior sites. The endpoint weights tend to $1/2$ by symmetry.
+
+On any gap $v$ tends to the unit vector $v_0=(e_1+e_N)/\sqrt2$, and $v'$ to $(-e_1+e_N)/\sqrt2$, orthogonal to $v_0$. As $T\to v_0v_0^T$, we have uniformly
+\[
+ V''\longrightarrow 2(1/2+1)=3 .
+\]
+It follows from $4d=\int_{x_i}^{x_{i+1}}V''\dd x$ that
+\[
+ s_i\longrightarrow \frac1{N-1},\qquad
+ q_j:=p_j/L\longrightarrow \frac3{2(N-1)}\quad (1<j<N).
+\]
+
+\subt{A nonsingular system at zero}
+Take $q_2,\ldots,q_{N-1}$ and the first $N-2$ fractions as free variables, with $p_1=p_N=(1-L\sum q_j)/2$. In a neighborhood of the limiting values all needed functions extend real analytically through $L=0$. Indeed use the ordered formulas for distances, the diagonal matrix $P$ of weights and the matrix $K$ on the sites. With $k=(K(x,x_j))_j$,
+\[
+ G(x)=1-\mathrm i t\, k^T P(I+\mathrm i t KP)^{-1} k .
+\]
+This removes square roots of small weights. The determinant equation uses $KP$ likewise, and the derivative with respect to $t$ is nonzero at the limiting root. Within each gap use $x=x_i+\xi Ls_i$ for $0\le\xi\le1$, retaining the one-sided formulas for spatial derivatives.
+
+Write $D_i=\tfrac14 s_i\int_0^1V''(x_i+\xi Ls_i)\dd\xi$. Every maximizer satisfies
+\[
+ D_i-D_{N-1}=0\quad(1\le i\le N-2),\qquad
+ tq_j u_j-D_{N-1}=0\quad(2\le j\le N-1).
+\]
+At zero $D_i=3s_i/4$ independently of $q$, and $tu_j=1/2$. Thus the Jacobian is block triangular with invertible diagonal blocks. The implicit function theorem gives a unique local solution. All maximizers enter this neighborhood by the uniform limits above.
+
+\page{7 \quad Uniqueness for large width at fixed $N$}
+In the limit of infinite separation with equal weights, the root is $t_0=N\sqrt{2^{1/N}-1}$. It is also an upper bound at any width. Indeed at an optimal root (1) holds and Jensen's inequality applied to the $N$ eigenvalues of sum one gives
+\[
+ \log2\ge N\log(1+t^2/N^2).
+\]
+Equally spaced equal weights approach $t_0$, so maximizers tend to this value as $L\to\infty$. Every limiting eigenvalue list must attain equality, hence all eigenvalues tend to $1/N$. Strict convexity still holds on $[0,1/t_0]$, including the endpoint by continuity and positivity of the second derivative in the interior. Therefore $T\to I/N$, the weights tend to $1/N$, and all gaps diverge.
+
+\subt{Analytic coordinates at infinite separation}
+Put $z_i=\exp(-2(x_{i+1}-x_i))$. The determinant $\det(I+\mathrm i t T)$ is polynomial in the weights and these $z_i$. For a principal minor on indices $i_1<\cdots<i_k$, its value in $T$ is
+\[
+ \prod_{j=1}^k p_{i_j}\,
+ \prod_{j=1}^{k-1}\left(1-\prod_{v=i_j}^{i_{j+1}-1}z_v\right).
+\]
+This follows by subtracting each preceding kernel row times its correlation from the next, from bottom to top, after factoring the weights. Hence $F_t$ is analytic near the separated limit. There
+\[
+ \partial_{z_i}F_t\big|_{z=0}
+ =\Re\frac{t^2 p_i p_{i+1}}{(1+\mathrm i t p_i)(1+\mathrm i t p_{i+1})}.
+\]
+See also the single-gap determinant in Section 3. At $p_i=1/N$, $t=t_0$, these are equal to a positive constant $c_0$, since $t_0/N<1$.
+
+At every optimizer $z_i\partial_{z_i}F_t$ is common to all gaps by stationarity at fixed total length. Thus $z_i/z_j\to1$. Put $\varepsilon=\exp(-2L/(N-1))$ and $z_i=\varepsilon\exp h_i$ with $\sum h_i=0$. We have $h_i\to0$.
+
+Use the root equation, equality of the mass derivatives at fixed $t$, and equality of $\exp(h_i)\partial_{z_i}F_t$. At zero $\varepsilon$ the root equation has nonzero derivative in $t$ and vanishing first derivative in the mass simplex. The mass equations have positive definite Hessian of the objective on that simplex and no $h$ dependence. The gap equations give $c_0$ times differences of the $h_i$ in the final diagonal block of the Jacobian. These equations are nonsingular using one fewer independent mass and one fewer independent $h$. The implicit function theorem again proves uniqueness for sufficiently large $L$.
+\page{8 \quad A certified four-screen example}
+Set $N=4$ and $L=\log4$. By the symmetry theorem the ordered weights are $(a,b,b,a)$ with $b=1/2-a$. Write $x$ for the first gap, $y=\exp(-2x)$, $z=1/(16y^2)$. The three exponential gap variables are $y,z,y$. Include limiting configurations in the rectangle $0\le a\le1/2$, $1/4\le y\le1$. The sums of principal minors of orders two to four are
+\begin{align*}
+ e_2&=2ab(2-y-yz)+a^2(1-y^2z)+b^2(1-z),\\
+ e_3&=2a^2b(1-y)(1-yz)+2ab^2(1-y)(1-z),\\
+ e_4&=a^2b^2(1-y)^2(1-z).
+\end{align*}
+By Section 7 the sign of the half-maximum comparison is the sign of the polynomial
+\[
+ P(a,y,t)=y^4\left[(1-t^2 e_2+t^4e_4)^2+t^2(1-t^2e_3)^2-2\right].
+\]
+It increases strictly in positive $t$. Put
+\begin{align*}
+ a_0&=0.288063089751834, & y_0&=0.393624011099413,\\
+ t_-&=1.426042447598686, & t_+&=1.426042447598687 .
+\end{align*}
+All these inputs are exact decimals.
+
+\subt{Polynomial checks}
+The program \texttt{four.py} verifies $P(a_0,y_0,t_-)<0$ and $P(\cdot,\cdot,t_+)>0$ throughout the rectangle. At $t_-$ it also verifies strict positivity outside the open square of radius $10^{-3}$ in max norm about $(a_0,y_0)$. Consequently the optimal root is strictly between the endpoints and all optima lie in the small square. Over this square times the full root interval, the Hessian of $P$ in $(a,y)$ is positive definite. At the optimal root $P$ is nonnegative throughout and vanishes at every optimizer. Strict convexity on the square then gives uniqueness.
+
+The positivity tests use rational Bernstein coefficients after affine rescaling. In degree $m$ the coefficient at index $i$ of the monomial $x^j$ is $\binom ij/\binom mj$. Positive coefficients suffice since the basis is nonnegative and sums to one. Inconclusive boxes are bisected using de Casteljau subdivision with alternating coordinates. The reference run uses 116 leaves and reaches depth 47. The Hessian test bounds each entry after mapping the three-variable box to $[-1,1]^3$, using the constant coefficient plus or minus the sum of the absolute remaining coefficients.
+
+\page{9 \quad The unrestricted limit}
+For a probability measure $\mu$ on $[0,L]$ use $S_\mu=\int k_x\otimes k_x\dd\mu(x)$ and the same trace function. The root maximized without a cardinality bound is denoted by $B_\infty(L)$. The integral is continuous in trace norm under weak convergence, by uniform approximation of the continuous rank-one integrand by piecewise linear interpolation. Also $\operatorname{Tr}S_\mu=1$ and $\operatorname{Tr} S_\mu^2\ge\exp(-2L)$. The trace function is continuous, for instance by uniform polynomial approximation of $f_t(\lambda)/\lambda$ on $[0,1]$, taking its value at zero by continuity. The increasing function reaches the required level, so roots are continuous and a maximizer exists.
+
+At its optimal $t$ we have $t\|S_\mu\|_{\rm op}<1$ by the same argument as (1). A rank-one measure is a point mass, since its feature vectors must be collinear almost everywhere. Section 2's quadratic convexity bounds extend to this norm range by finite-rank compression and passage to the trace-norm limit. They give uniqueness of the operator. Section 10 shows that the operator also determines the measure.
+
+\subt{Support and a lower density bound}
+Use $G(x)=\langle k_x,(I+\mathrm i tS_\mu)^{-1}k_x\rangle$, $V=-\Im G$, $u=\Re G$. The mass derivative is still $tV$, by compression or differentiation of the log series. Moving mass towards any point gives $V\ge b:=\int V\dd\mu>0$, with equality throughout the support by continuity. Positivity follows from $b=t\operatorname{Tr}[S_\mu^2(I+t^2 S_\mu^2)^{-1}]$.
+
+For any atomic probability measure on finitely many sites the formulas on gaps and the jump identity imply, distributionally,
+\[
+ 2V\dd x\ \le\ V''+4t u\mu\ \le\ (2V+2t)\dd x .
+\]
+Here $\|v'\|^2\le1$ was used. The jump in $V'$ is $-4tp_i u_i$, without any stationarity assumption. Pass to arbitrary probability measures by weak approximation with atoms, using uniform convergence of $G$ from the resolvent identity.
+
+A gap inside the support's convex hull is impossible by strict convexity of $V$ there and $V\ge b$. Outside the hull $V$ strictly decreases away from it, by the single exponential formula, again by approximation with atoms in the hull. Thus the support is all of $[0,L]$ and $V=b$ throughout. The display now yields an interior density bounded above and bounded below by $b/(2t)>0$, since $1/(1+t^2)\le u\le1$. Endpoint atoms remain allowed.
+\page{10 \quad The price of using finitely many screens}
+Fix $L$. Let $\mu$ be the unrestricted optimizer and $t=B_\infty(L)$. For any other probability measure $\nu$, write $\delta=\nu-\mu$ and $D(x)=\delta([0,x])$, extended by zero outside the interval. Then
+\begin{align*}
+ \|S_\nu-S_\mu\|_{\rm HS}^2
+ &=\iint \ee^{-2|x-y|}\dd\delta(x)\dd\delta(y)\\
+ &=4\int_0^L D^2\dd x
+   -4\int_0^L\!\!\int_0^L\ee^{-2|x-y|}D(x)D(y)\dd x\dd y .
+\end{align*}
+The second line follows by two integrations by parts, since the mixed derivative of the kernel is $4\delta_{x=y}-4\exp(-2|x-y|)$. One may first mollify the signed measure and pass to the limit by uniform continuity of the kernel and $L^2$ convergence of the cumulative functions. The kernel in the second line is positive semidefinite by rescaling the feature vectors and its maximum row integral is $1-\exp(-L)$. Thus the squared norm lies between $4\exp(-L)\int D^2$ and $4\int D^2$. In particular the operator determines the measure.
+
+For $\nu$ with at most $N$ atoms there are at most $N+1$ gaps after including the interval boundaries. On each, $D$ decreases at rate at least $b/(2t)$ almost everywhere by Section 9, with an absolutely continuous restriction in the interior. A gap of length $h$ contributes at least $(b/(2t))^2h^3/12$ to $\int D^2$, by integrating squared pairwise differences to bound the variance. Summing gives a lower bound of order $N^{-2}$. Conversely the empirical measure at the $N$ midpoint quantiles of $\mu$ gives $\|D\|_\infty\le1/N$.
+
+\subt{From distance to bandwidth}
+The quantile measures converge weakly to $\mu$, hence $B_N(L)\to t$. Every sequence of finite optimizers also converges weakly to $\mu$, by compactness, continuity and uniqueness of the unrestricted optimizer. For either sequence the segments between its operators and $S_\mu$ therefore eventually have a common norm bound strictly below $1/t$. The first variation of $F_t$ at $\mu$ vanishes on differences of probabilities since $V=b$. Section 2 now bounds the excess of $F_t$ above $\tfrac12\log2$ from both sides by positive constant multiples of $\int D^2$.
+
+The derivative of $F_\tau(S_\nu)$ in $\tau$ is $\tau\operatorname{Tr}[S_\nu^2(I+\tau^2S_\nu^2)^{-1}]$. It stays bounded above and away from zero near $t$ by the trace bounds of Section 9. Applying the mean value theorem to the quantile measures and the finite optima gives
+\[
+ B_\infty(L)-B_N(L)\asymp_L N^{-2}.
+\]
+This rate does not establish uniqueness at any given finite cardinality.
+\page{11 \quad The unresolved regime}
+The admissible set of at most $N$ sites need not contain averages of two of its elements. Even restricting to reflected configurations does not give joint convexity in positions and weights. For example, in Section 8 take $a=1/8$, $y=3/4$, $t=713/500$. The Hessian determinant of $F_t$ in $(a,x)$ with $x=-\tfrac12\log y$ lies between $-0.351$ and $-0.350$. This follows by rational differentiation of
+\[
+ \tfrac12\log\left(2+P(a,y,t)/y^4\right),\qquad
+ \partial_x=-2y\partial_y .
+\]
+The maximum row sum of the kernel times the diagonal weight matrix is less than $2/3$, ensuring (1). This test addresses ordinary joint convexity, leaving open other ways to prove uniqueness.
+
+\includegraphics[width=\linewidth]{screens.png}
+
+{\small\color{ink}Figure 1. Numerical candidates at $L=\log4$ from optimization in positive mass and gap coordinates. For four screens Section 8 certifies the optimal value and uniqueness. For twelve the displayed configuration is a numerical stationary candidate only.}
+
+A positive solution must exclude distinct maximizing sets of sites at intermediate $L$. For a disproof, two different stationary configurations with equal objective would still require a global bound. The principal-minor polynomials of Section 7 make real algebraic verification possible at a fixed algebraic value of $\exp(-2L)$.
+
+\subt{Sources}
+[1] J. M. Cordes and B. J. Rickett, \href{https://doi.org/10.1086/306358}{Diffractive Interstellar Scintillation Timescales and Velocities}, \emph{ApJ} 507, 846 (1998), Section 3.3, Eqs. (19)--(20).
+
+[2] H. C. Lambert and B. J. Rickett, \href{https://doi.org/10.1086/307181}{On the Theory of Pulse Propagation and Two-Frequency Field Statistics in Irregular Interstellar Plasmas}, \emph{ApJ} 517, 299 (1999), Section 4.3.
+
+[3] J. E. Turner, \href{https://arxiv.org/abs/2605.26229v2}{Constraining Scattering Medium Geometry with Cyclic Spectroscopy}, Eq. (3) and discussion of geometric models.
+\end{document}
